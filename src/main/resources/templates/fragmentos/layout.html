@@ -17,7 +17,7 @@
     <meta name="twitter:title" th:content="${titulo}">
     <meta name="twitter:description" th:content="${descripcion}">
     <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-    <link rel="stylesheet" th:href="@{/css/estilos.css(v=${cssVersion != null ? cssVersion : '09'})}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css(v=${cssVersion != null ? cssVersion : '10'})}">
 </head>
 
 <body>
@@ -109,7 +109,7 @@
     </div>
     <div class="contenedor pie-inferior">
         <p>© 2026 AulaPragma · Proyecto formativo IESTP Manuel Núñez Butrón</p>
-        <p class="pie-version">Diseño v<span th:text="${cssVersion != null ? cssVersion : '09'}">05</span> · Java 21</p>
+        <p class="pie-version">Diseño v<span th:text="${cssVersion != null ? cssVersion : '10'}">05</span> · Java 21</p>
     </div>
 </footer>
 
@@ -181,7 +181,7 @@
 
 <!-- ===== Scripts comunes ===== -->
 <th:block th:fragment="scripts">
-    <script th:src="@{/js/app.js(v=${cssVersion != null ? cssVersion : '09'})}" defer></script>
+    <script th:src="@{/js/app.js(v=${cssVersion != null ? cssVersion : '10'})}" defer></script>
 </th:block>
 
 </body>

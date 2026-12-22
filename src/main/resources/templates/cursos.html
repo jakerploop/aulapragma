@@ -32,21 +32,22 @@
             <form class="buscador" method="get" th:action="@{/cursos}" role="search">
                 <div class="buscador-campo">
                     <label for="buscarCursos">Buscar curso</label>
-                    <input id="buscarCursos" name="q" type="search" th:value="${q}"
+                    <input id="buscarCursos" name="q" type="search" data-testid="buscador-cursos" th:value="${q}"
                            placeholder="Ej.: java, selenium, testing" autocomplete="off">
                 </div>
                 <input type="hidden" name="nivel" th:value="${nivelActivo}">
-                <button class="boton boton--primario" type="submit">Buscar</button>
+                <button class="boton boton--primario" type="submit" data-testid="boton-buscar">Buscar</button>
                 <a class="boton boton--texto" th:if="${q != '' or nivelActivo != ''}" th:href="@{/cursos}">Limpiar filtros</a>
             </form>
 
             <nav class="filtros-nivel" aria-label="Filtrar por nivel">
                 <span class="filtros-etiqueta">Nivel:</span>
                 <a th:href="@{/cursos(q=${q})}" th:classappend="${nivelActivo == ''} ? 'activo'"
+                   data-testid="filtro-todos"
                    th:attr="aria-current=${nivelActivo == '' ? 'true' : null}">Todos</a>
                 <a th:each="nivel : ${niveles}" th:href="@{/cursos(q=${q}, nivel=${nivel})}"
                    th:classappend="${nivelActivo == nivel} ? 'activo'" th:text="${nivel}"
-                   th:attr="aria-current=${nivelActivo == nivel ? 'true' : null}">Nivel</a>
+                   th:attr=" data-testid=${'filtro-' + #strings.toLowerCase(nivel)}, aria-current=${nivelActivo == nivel ? 'true' : null}">Nivel</a>
             </nav>
 
             <p class="resultado-conteo" role="status" aria-live="polite">

@@ -71,6 +71,8 @@ class CapaWebTest {
         String filtrado = get("/cursos?q=testing&nivel=Intermedio").body();
         assertTrue(filtrado.contains("aria-current=\"true\""));
         assertTrue(filtrado.contains(">Intermedio</a>"));
+        assertTrue(filtrado.contains("data-testid=\"buscador-cursos\""));
+        assertTrue(filtrado.contains("data-testid=\"filtro-intermedio\""));
 
         String vacio = get("/cursos?q=python").body();
         assertTrue(vacio.contains("No encontramos cursos con esos filtros"));

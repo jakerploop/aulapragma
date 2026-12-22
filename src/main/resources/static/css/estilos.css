@@ -1987,3 +1987,22 @@ textarea:focus-visible {
 .campo textarea:hover {
     border-color: var(--tinta-tenue);
 }
+
+/* ==========================================================================
+   Semana 10 · Capa visual 10: localizadores estables y realce de resultados
+   ========================================================================== */
+[data-testid] {
+    scroll-margin-top: 6rem;
+}
+
+.rejilla-cursos .tarjeta-curso:nth-child(even) {
+    border-top-color: #c7d2fe;
+}
+
+.tarjeta-curso {
+    border-top: 3px solid transparent;
+}
+
+.tarjeta-curso:hover {
+    border-top-color: var(--marca);
+}
