@@ -2108,3 +2108,53 @@ html {
 .proyecto-datos dt {
     color: var(--marca-oscura);
 }
+
+/* ==========================================================================
+   Semana 16 · Capa visual 16: acabado final, impresión y movimiento reducido
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .cabecera-sitio,
+    .boton-menu,
+    .pie-sitio,
+    .saltar-contenido,
+    .franja-calidad,
+    .acciones-cabecera {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .seccion,
+    .detalle-hero {
+        padding-block: 1rem;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: underline;
+    }
+
+    .tarjeta-curso,
+    .fase,
+    .panel-inscripcion {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
