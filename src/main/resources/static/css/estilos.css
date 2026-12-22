@@ -2033,3 +2033,27 @@ textarea:focus-visible {
 html {
     scroll-behavior: smooth;
 }
+
+/* ==========================================================================
+   Semana 12 · Capa visual 12: diagnóstico, alertas y estados vacíos
+   ========================================================================== */
+.alerta {
+    border-left-width: 5px;
+}
+
+.alerta--exito {
+    border-left-color: var(--exito);
+}
+
+.alerta--error {
+    border-left-color: var(--peligro);
+}
+
+.aviso:empty {
+    min-height: 0;
+    margin: 0;
+}
+
+.error-campo::before {
+    content: "⚠ ";
+}
