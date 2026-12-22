@@ -114,3 +114,18 @@
         alerta.focus();
     }
 })();
+
+/* ---------- Semana 11: espera visual al enviar formularios ---------- */
+(function () {
+    'use strict';
+    var formularios = document.querySelectorAll('form.formulario, form.tarea-form, form.buscador');
+    Array.prototype.forEach.call(formularios, function (formulario) {
+        formulario.addEventListener('submit', function () {
+            var boton = formulario.querySelector('button[type="submit"]');
+            if (boton && !boton.disabled) {
+                boton.setAttribute('aria-busy', 'true');
+                boton.textContent = 'Procesando…';
+            }
+        });
+    });
+})();

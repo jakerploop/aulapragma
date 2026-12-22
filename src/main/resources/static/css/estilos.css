@@ -2006,3 +2006,30 @@ textarea:focus-visible {
 .tarjeta-curso:hover {
     border-top-color: var(--marca);
 }
+
+/* ==========================================================================
+   Semana 11 · Capa visual 11: sincronización y esperas percibidas
+   ========================================================================== */
+.boton[aria-busy="true"] {
+    position: relative;
+    cursor: progress;
+    opacity: 0.85;
+}
+
+.boton[aria-busy="true"]::after {
+    content: "";
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+html {
+    scroll-behavior: smooth;
+}
