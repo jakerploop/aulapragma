@@ -2057,3 +2057,24 @@ html {
 .error-campo::before {
     content: "⚠ ";
 }
+
+/* ==========================================================================
+   Semana 13 · Capa visual 13: componentes reutilizables (POM visual)
+   ========================================================================== */
+.seccion-cabecera h2,
+.cabecera-pagina h1 {
+    text-wrap: balance;
+}
+
+.tarjeta-curso,
+.fase,
+.acerca-card,
+.panel-inscripcion {
+    border-radius: var(--radio);
+}
+
+@media (min-width: 1100px) {
+    .rejilla-cursos {
+        gap: 1.25rem;
+    }
+}

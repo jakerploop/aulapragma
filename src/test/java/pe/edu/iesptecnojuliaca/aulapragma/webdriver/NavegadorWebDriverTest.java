@@ -76,19 +76,19 @@ class NavegadorWebDriverTest {
             WebDriver driver = abrir(nombre);
             try {
                 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-                driver.get(url("/"));
-                assertTrue(driver.getTitle().contains("AulaPragma"), nombre + ": título de portada");
+                // Semana 13 · Page Object Model
+                pe.edu.iesptecnojuliaca.aulapragma.webdriver.pages.InicioPage inicio =
+                        new pe.edu.iesptecnojuliaca.aulapragma.webdriver.pages.InicioPage(driver, "http://localhost:" + puerto);
+                assertTrue(inicio.abrir().titulo().contains("AulaPragma"), nombre + ": título de portada");
 
-                driver.get(url("/cursos?q=java&nivel=Principiante"));
-                assertEquals("Catálogo de cursos", driver.findElement(By.tagName("h1")).getText(), nombre + ": h1 del catálogo");
-                assertTrue(driver.findElements(By.cssSelector(".tarjeta-curso")).size() >= 1, nombre + ": resultados del filtro");
+                pe.edu.iesptecnojuliaca.aulapragma.webdriver.pages.CatalogoPage catalogo = inicio.irAlCatalogoFiltrado();
+                assertEquals("Catálogo de cursos", catalogo.titulo(), nombre + ": h1 del catálogo");
+                assertTrue(catalogo.cantidadTarjetas() >= 1, nombre + ": resultados del filtro");
+                assertTrue(catalogo.enlacePrimerCurso().endsWith("/cursos/1"), nombre + ": enlace al detalle");
 
-                assertTrue(driver.findElement(By.cssSelector(".rejilla-cursos .tarjeta-curso a.boton"))
-                        .getAttribute("href").endsWith("/cursos/1"), nombre + ": enlace al detalle");
-
-                driver.get(url("/cursos/1"));
-                assertEquals("Java desde cero", driver.findElement(By.tagName("h1")).getText(), nombre + ": h1 del detalle");
-                assertTrue(driver.getTitle().contains("Java desde cero"), nombre + ": título del detalle");
+                pe.edu.iesptecnojuliaca.aulapragma.webdriver.pages.DetalleCursoPage detalle = catalogo.abrirDetalleJava();
+                assertEquals("Java desde cero", detalle.titulo(), nombre + ": h1 del detalle");
+                assertTrue(detalle.tituloPestana().contains("Java desde cero"), nombre + ": título del detalle");
             } finally {
                 driver.quit();
             }
