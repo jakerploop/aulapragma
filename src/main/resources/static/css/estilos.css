@@ -1966,3 +1966,24 @@ textarea:focus-visible {
 .filtros-nivel a.activo {
     box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
 }
+
+/* ==========================================================================
+   Semana 09 · Capa visual 09: interacciones (botones, transiciones y errores)
+   ========================================================================== */
+.alerta--error {
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.boton {
+    transition: background var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+.boton:active {
+    transform: translateY(1px);
+}
+
+.tarea-form-fila input:hover,
+.campo input:hover,
+.campo textarea:hover {
+    border-color: var(--tinta-tenue);
+}

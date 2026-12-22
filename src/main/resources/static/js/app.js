@@ -105,3 +105,12 @@
         actualizarContador();
     }
 })();
+
+/* ---------- Semana 09: foco accesible en la alerta de errores ---------- */
+(function () {
+    'use strict';
+    var alerta = document.getElementById('alertaErrores');
+    if (alerta) {
+        alerta.focus();
+    }
+})();
