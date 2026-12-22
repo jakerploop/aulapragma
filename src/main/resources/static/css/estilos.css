@@ -2078,3 +2078,19 @@ html {
         gap: 1.25rem;
     }
 }
+
+/* ==========================================================================
+   Semana 14 · Capa visual 14: insignias de datos y detalle de fichas
+   ========================================================================== */
+.nivel {
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.tarjeta-datos div,
+.hero-datos div {
+    border-radius: var(--radio-pequeno);
+}
+
+.panel-inscripcion {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
