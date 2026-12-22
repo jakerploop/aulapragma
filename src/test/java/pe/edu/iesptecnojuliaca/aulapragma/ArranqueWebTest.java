@@ -47,7 +47,7 @@ class ArranqueWebTest {
     }
 
     @Test
-    void elCatalogoListaTresCursosEnLaVersionInicial() throws Exception {
+    void elCatalogoListaTodosLosCursos() throws Exception {
         HttpResponse<String> respuesta = obtener("/cursos");
 
         assertEquals(200, respuesta.statusCode());
@@ -56,6 +56,8 @@ class ArranqueWebTest {
         assertTrue(cuerpo.contains("Java desde cero"));
         assertTrue(cuerpo.contains("Spring Boot en práctica"));
         assertTrue(cuerpo.contains("Testing y automatización funcional"));
+        assertTrue(cuerpo.contains("Selenium WebDriver profesional"));
+        assertTrue(cuerpo.contains("Patrones de automatización con POM"));
         assertEquals(1, contarH1(cuerpo), "El catálogo debe tener un único h1");
     }
 

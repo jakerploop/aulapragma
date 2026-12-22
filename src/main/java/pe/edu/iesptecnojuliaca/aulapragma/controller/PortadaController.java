@@ -21,10 +21,4 @@ public class PortadaController {
         model.addAttribute("totalCursos", cursoService.listarCursos().size());
         return "index";
     }
-
-    @GetMapping("/cursos")
-    public String catalogo(Model model) {
-        model.addAttribute("cursos", cursoService.listarCursos());
-        return "cursos";
-    }
 }

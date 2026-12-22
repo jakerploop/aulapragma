@@ -25,9 +25,9 @@ Abre <http://localhost:8080>. Para ejecutar la suite de pruebas:
 | Semana | Rama | Tema | Estado |
 |--------|------|------|--------|
 | 01 | `version/01` | Fundamentos y diseño de pruebas | Completada |
-| 02 | `version/02` | Diseño de pruebas unitarias | Pendiente (Parte 2) |
-| 03 | `version/03` | JUnit 5 y Mockito | Pendiente (Parte 2) |
-| 04 | `version/04` | Integración y Postman | Pendiente (Parte 2) |
+| 02 | `version/02` | Diseño de pruebas unitarias | Completada |
+| 03 | `version/03` | JUnit 5 y Mockito | En curso (Parte 1) |
+| 04 | `version/04` | Integración y Postman | Pendiente (Parte 1) |
 | 05–16 | `version/05` … `version/16` | Automatización E2E, POM, TestNG, base de datos y proyecto final | Pendiente |
 
 > El avance se organiza en cuatro partes: **Parte 1** (semanas 01–04), **Parte 2** (05–08),
