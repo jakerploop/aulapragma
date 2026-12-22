@@ -107,6 +107,18 @@
 </main>
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Los cursos son gratuitos?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. «Java desde cero» es gratuito y el resto de cursos tiene un precio único con acceso de por vida." } },
+        { "@type": "Question", "name": "¿Cómo funcionan las inscripciones?", "acceptedAnswer": { "@type": "Answer", "text": "La inscripción desde la ficha del curso es simulada: confirma tu interés y luego te escribimos para completar el proceso." } },
+        { "@type": "Question", "name": "¿Necesito experiencia previa?", "acceptedAnswer": { "@type": "Answer", "text": "Los cursos de nivel Principiante no requieren experiencia. Para Intermedio y Avanzado se recomienda dominar Java básico." } },
+        { "@type": "Question", "name": "¿Entregan certificado?", "acceptedAnswer": { "@type": "Answer", "text": "Al completar el 100 % de las evaluaciones recibes un certificado digital con el detalle de los módulos aprobados." } }
+      ]
+    }
+</script>
 <th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
 
 </body>

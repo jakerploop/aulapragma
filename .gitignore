@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Node (pruebas Newman) ###
+node_modules/
+package-lock.json

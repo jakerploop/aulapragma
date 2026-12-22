@@ -1847,3 +1847,63 @@ main:focus {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   Semana 05 · Capa visual 05: franja de calidad y versión de diseño en el pie
+   ========================================================================== */
+.franja-calidad {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #e2e8f0;
+    padding-block: 1.5rem;
+}
+
+.franja-lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.franja-lista li {
+    display: grid;
+    gap: 0.2rem;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--acento);
+}
+
+.franja-lista strong {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.franja-lista span {
+    color: #cbd5e1;
+    font-size: 0.86rem;
+}
+
+.pie-inferior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pie-version {
+    color: var(--tinta-tenue);
+    font-size: 0.82rem;
+}
+
+@media (max-width: 760px) {
+    .franja-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .franja-lista {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

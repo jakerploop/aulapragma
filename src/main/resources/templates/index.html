@@ -62,6 +62,18 @@ public class CursoService {
         </div>
     </section>
 
+    <!-- ===== Franja de calidad (capa visual v05) ===== -->
+    <section class="franja-calidad" aria-label="Compromisos de calidad AulaPragma">
+        <div class="contenedor">
+            <ul class="franja-lista">
+                <li><strong>100 % práctico</strong><span>Proyectos reales en cada curso</span></li>
+                <li><strong>6 cursos</strong><span>Tres niveles de aprendizaje</span></li>
+                <li><strong>Accesible</strong><span>HTML semántico y navegación por teclado</span></li>
+                <li><strong>Probado</strong><span>JUnit 5, Mockito, Postman y Selenium</span></li>
+            </ul>
+        </div>
+    </section>
+
     <!-- ===== Cursos destacados ===== -->
     <section class="seccion" id="cursosDestacados" aria-labelledby="tituloDestacados">
         <div class="contenedor">
@@ -138,6 +150,15 @@ public class CursoService {
 
 <footer th:replace="~{fragmentos/layout :: pie}"></footer>
 <th:block th:replace="~{fragmentos/layout :: jsonLdBase}"></th:block>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "AulaPragma · Academia de programación",
+      "isPartOf": { "@id": "https://aulapragma.edu.pe/#sitio" },
+      "description": "Cursos prácticos de Java, Spring Boot, testing y automatización."
+    }
+</script>
 <th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
 
 </body>
