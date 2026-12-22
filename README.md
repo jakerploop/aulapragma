@@ -28,7 +28,11 @@ Abre <http://localhost:8080>. Para ejecutar la suite de pruebas:
 | 02 | `version/02` | Diseño de pruebas unitarias | Completada |
 | 03 | `version/03` | JUnit 5 y Mockito | Completada |
 | 04 | `version/04` | Integración y Postman | Completada |
-| 05–16 | `version/05` … `version/16` | Newman, Selenium, POM, TestNG, base de datos y proyecto final | Pendiente (Partes 2–4) |
+| 05 | `version/05` | Automatización con Newman y capa visual 05 | Completada |
+| 06 | `version/06` | Pruebas con Selenium IDE y capa visual 06 | Completada |
+| 07 | `version/07` | Selenium WebDriver y Cross Browser | Completada |
+| 08 | `version/08` | Elementos y localizadores | Completada |
+| 09–16 | `version/09` … `version/16` | Interacciones, esperas, POM, TestNG, base de datos y proyecto final | Pendiente (Partes 3–4) |
 
 > El avance se organiza en cuatro partes: **Parte 1** (semanas 01–04), **Parte 2** (05–08),
 > **Parte 3** (09–12) y **Parte 4** (13–16).

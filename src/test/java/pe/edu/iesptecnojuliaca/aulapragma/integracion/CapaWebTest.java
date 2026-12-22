@@ -65,4 +65,15 @@ class CapaWebTest {
         assertTrue(robots.body().contains("User-agent: *"));
         assertTrue(robots.body().contains("Allow: /"));
     }
+
+    @Test
+    void filtroActivoMarcaAriaCurrentYAvisoDeCatalogoVacio() throws Exception {
+        String filtrado = get("/cursos?q=testing&nivel=Intermedio").body();
+        assertTrue(filtrado.contains("aria-current=\"true\""));
+        assertTrue(filtrado.contains(">Intermedio</a>"));
+
+        String vacio = get("/cursos?q=python").body();
+        assertTrue(vacio.contains("No encontramos cursos con esos filtros"));
+        assertTrue(vacio.contains("role=\"status\" aria-live=\"polite\""));
+    }
 }

@@ -1945,3 +1945,24 @@ textarea:focus-visible {
 .migas a:focus-visible {
     border-radius: 4px;
 }
+
+/* ==========================================================================
+   Semana 08 · Capa visual 08: estados vacíos y foco en filtros activos
+   ========================================================================== */
+.estado-vacio {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(79, 70, 229, 0.08), transparent 60%),
+        var(--superficie);
+}
+
+.estado-vacio h2 {
+    margin-bottom: 0.4rem;
+}
+
+.estado-vacio .boton {
+    margin-top: 0.5rem;
+}
+
+.filtros-nivel a.activo {
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+}
