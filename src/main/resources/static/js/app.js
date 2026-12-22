@@ -10,11 +10,30 @@
     var menuPrincipal = document.getElementById('menuPrincipal');
 
     if (botonMenu && menuPrincipal) {
+        var cerrarMenu = function () {
+            botonMenu.setAttribute('aria-expanded', 'false');
+            botonMenu.setAttribute('aria-label', 'Abrir menú de navegación');
+            menuPrincipal.classList.remove('abierto');
+        };
+
         botonMenu.addEventListener('click', function () {
             var abierto = botonMenu.getAttribute('aria-expanded') === 'true';
             botonMenu.setAttribute('aria-expanded', String(!abierto));
             botonMenu.setAttribute('aria-label', abierto ? 'Abrir menú de navegación' : 'Cerrar menú de navegación');
             menuPrincipal.classList.toggle('abierto', !abierto);
+        });
+
+        document.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Escape' && menuPrincipal.classList.contains('abierto')) {
+                cerrarMenu();
+                botonMenu.focus();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 900 && menuPrincipal.classList.contains('abierto')) {
+                cerrarMenu();
+            }
         });
     }
 

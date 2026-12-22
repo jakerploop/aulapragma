@@ -41,6 +41,13 @@ public class CursoService {
         return NIVELES;
     }
 
+    public List<String> listarInstructores() {
+        return cursoRepository.listar().stream()
+                .map(Curso::getInstructor)
+                .distinct()
+                .toList();
+    }
+
     public Curso obtenerPorId(int id) {
         return cursoRepository.buscarPorId(id)
                 .orElseThrow(() -> new CursoNoEncontradoException(id));

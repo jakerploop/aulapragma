@@ -1575,3 +1575,275 @@ main:focus {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ==========================================================================
+   Semana 04 · Ruta de aprendizaje, acerca de y página 404 enriquecida
+   ========================================================================== */
+
+.fases {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0 0 2.25rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: fase;
+}
+
+.fase {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: var(--sombra-suave);
+}
+
+.fase-numero {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--marca), var(--marca-oscura));
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+}
+
+.fase-contenido h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.35rem;
+}
+
+.fase-contenido h3 {
+    margin: 1.1rem 0 0.45rem;
+    color: var(--tinta-suave);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.fase-descripcion {
+    margin: 0;
+    color: var(--tinta-suave);
+}
+
+.fase-resultados {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--tinta-suave);
+    display: grid;
+    gap: 0.35rem;
+}
+
+.fase-resultados li::marker {
+    color: var(--marca);
+}
+
+.fase-cursos {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fase-cursos li {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-pequeno);
+    background: var(--fondo);
+}
+
+.fase-cursos a {
+    color: var(--marca-oscura);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fase-cursos a:hover {
+    text-decoration: underline;
+}
+
+.fase-curso-datos {
+    color: var(--tinta-suave);
+    font-size: 0.88rem;
+}
+
+.ruta-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: var(--radio);
+    background: linear-gradient(135deg, var(--marca-oscura), var(--marca));
+    color: #ffffff;
+}
+
+.ruta-cta h2 {
+    margin: 0 0 0.25rem;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.ruta-cta p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.ruta-cta-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.ruta-cta .boton--primario {
+    background: #ffffff;
+    color: var(--marca-oscura);
+}
+
+.ruta-cta .boton--primario:hover {
+    background: var(--marca-clara);
+}
+
+.ruta-cta .boton--contorno {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+    color: #ffffff;
+}
+
+.ruta-cta .boton--contorno:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+/* ---------- Acerca de ---------- */
+.acerca-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.acerca-card {
+    padding: 1.4rem;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--marca);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: var(--sombra-suave);
+}
+
+.acerca-card h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.acerca-card p {
+    margin: 0;
+    color: var(--tinta-suave);
+}
+
+.acerca-intro {
+    margin: -0.35rem 0 1.1rem;
+    color: var(--tinta-suave);
+}
+
+.instructor-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.instructor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: var(--superficie);
+    box-shadow: var(--sombra-suave);
+}
+
+.instructor-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--marca-clara);
+    color: var(--marca-oscura);
+    font-weight: 800;
+}
+
+.instructor-nombre {
+    font-weight: 600;
+}
+
+.acerca-proyecto {
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    box-shadow: var(--sombra-suave);
+}
+
+.acerca-proyecto h2 {
+    margin-bottom: 1rem;
+    font-size: 1.35rem;
+}
+
+.proyecto-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1.5rem;
+    margin: 0;
+}
+
+.proyecto-datos dt {
+    color: var(--tinta-tenue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.proyecto-datos dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+}
+
+@media (max-width: 860px) {
+    .acerca-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .fase {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.15rem;
+    }
+
+    .proyecto-datos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ruta-cta {
+        padding: 1.25rem;
+    }
+
+    .ruta-cta-acciones,
+    .ruta-cta-acciones .boton {
+        width: 100%;
+    }
+}
