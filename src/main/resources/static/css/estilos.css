@@ -1907,3 +1907,30 @@ main:focus {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ==========================================================================
+   Semana 06 · Capa visual 06: realce de tarjetas, foco visible y detalles
+   ========================================================================== */
+.tarjeta-curso {
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.tarjeta-curso:hover {
+    transform: translateY(-3px);
+    border-color: #c7d2fe;
+    box-shadow: var(--sombra);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.45);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--marca);
+    color: #ffffff;
+}
