@@ -2094,3 +2094,17 @@ html {
 .panel-inscripcion {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
+
+/* ==========================================================================
+   Semana 15 · Capa visual 15: tablas y datos consistentes
+   ========================================================================== */
+.proyecto-datos div {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-pequeno);
+    background: var(--fondo);
+}
+
+.proyecto-datos dt {
+    color: var(--marca-oscura);
+}
