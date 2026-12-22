@@ -8,7 +8,7 @@
     <meta name="description" th:content="${descripcion}">
     <meta name="theme-color" content="#4f46e5">
     <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-    <link rel="stylesheet" th:href="@{/css/estilos.css(v=${cssVersion != null ? cssVersion : '02'})}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css(v=${cssVersion != null ? cssVersion : '03'})}">
 </head>
 
 <body>
@@ -38,10 +38,15 @@
                     <a th:href="@{/cursos}" th:classappend="${activa == 'cursos'} ? 'activo'"
                        th:attr="aria-current=${activa == 'cursos' ? 'page' : null}">Cursos</a>
                 </li>
+                <li>
+                    <a th:href="@{/contacto}" th:classappend="${activa == 'contacto'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'contacto' ? 'page' : null}">Contacto</a>
+                </li>
             </ul>
         </nav>
 
         <div class="acciones-cabecera">
+            <a class="boton boton--contorno boton--pequeno" th:href="@{/contacto}">Hablemos</a>
             <a class="boton boton--primario boton--pequeno" th:href="@{/cursos}">Empezar gratis</a>
         </div>
     </div>
@@ -66,6 +71,13 @@
             <ul>
                 <li><a th:href="@{/}">Inicio</a></li>
                 <li><a th:href="@{/cursos}">Cursos</a></li>
+            </ul>
+        </nav>
+
+        <nav class="pie-columna" aria-label="Atención y contacto">
+            <h2 class="pie-titulo">Atención</h2>
+            <ul>
+                <li><a th:href="@{/contacto}">Contacto</a></li>
             </ul>
         </nav>
 
@@ -117,7 +129,7 @@
 
 <!-- ===== Scripts comunes ===== -->
 <th:block th:fragment="scripts">
-    <script th:src="@{/js/app.js(v=${cssVersion != null ? cssVersion : '02'})}" defer></script>
+    <script th:src="@{/js/app.js(v=${cssVersion != null ? cssVersion : '03'})}" defer></script>
 </th:block>
 
 </body>

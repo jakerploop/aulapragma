@@ -1,6 +1,6 @@
 /*
  * AulaPragma · app.js
- * Semana 02: menú móvil + inscripción simulada y compartir en el detalle del curso.
+ * Semana 03: menú móvil, detalle del curso, contador del mensaje de contacto.
  */
 (function () {
     'use strict';
@@ -69,5 +69,20 @@
                 copiarConRespaldo();
             }
         });
+    }
+
+    /* ---------- Contador de caracteres del mensaje de contacto ---------- */
+    var mensaje = document.getElementById('mensaje');
+    var contadorMensaje = document.getElementById('contadorMensaje');
+
+    if (mensaje && contadorMensaje) {
+        var actualizarContador = function () {
+            var largo = mensaje.value.trim().length;
+            contadorMensaje.textContent = largo + ' / 1000 caracteres · mínimo 10';
+            contadorMensaje.classList.toggle('contador--ok', largo >= 10);
+        };
+
+        mensaje.addEventListener('input', actualizarContador);
+        actualizarContador();
     }
 })();
