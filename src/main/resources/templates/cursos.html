@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Cursos | AulaPragma', 'Explora el catálogo de cursos de programación, testing y calidad de software de AulaPragma.')}"></head>
+<body class="pagina pagina--cursos">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('cursos')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <section class="cabecera-pagina">
+        <div class="contenedor">
+            <p class="sobrelinea">Catálogo</p>
+            <h1>Catálogo de cursos</h1>
+            <p class="cabecera-pagina-texto">
+                Cursos prácticos de programación, desarrollo web y testing automatizado.
+                Elige por dónde empezar y avanza con proyectos reales.
+            </p>
+        </div>
+    </section>
+
+    <section class="seccion" aria-label="Listado de cursos">
+        <div class="contenedor">
+            <p class="resultado-conteo">
+                <span th:text="${#lists.size(cursos)}">3</span> cursos disponibles
+            </p>
+            <div class="rejilla-cursos">
+                <th:block th:each="curso : ${cursos}">
+                    <article th:replace="~{fragmentos/layout :: tarjetaCurso(${curso})}"></article>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>

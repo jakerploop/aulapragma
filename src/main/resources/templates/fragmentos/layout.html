@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(titulo, descripcion)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo}">AulaPragma · Academia de programación</title>
+    <meta name="description" th:content="${descripcion}">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css(v=${cssVersion != null ? cssVersion : '01'})}">
+</head>
+
+<body>
+
+<!-- ===== Cabecera y navegación principal ===== -->
+<header th:fragment="cabecera(activa)" class="cabecera-sitio">
+    <div class="contenedor cabecera-interior">
+        <a class="marca" th:href="@{/}" aria-label="AulaPragma, ir a la página de inicio">
+            <span class="marca-icono" aria-hidden="true">&lt;/&gt;</span>
+            <span class="marca-texto">Aula<span>Pragma</span></span>
+        </a>
+
+        <button type="button" class="boton-menu" id="botonMenu" aria-expanded="false"
+                aria-controls="menuPrincipal" aria-label="Abrir menú de navegación">
+            <span class="boton-menu-linea" aria-hidden="true"></span>
+            <span class="boton-menu-linea" aria-hidden="true"></span>
+            <span class="boton-menu-linea" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-principal" id="menuPrincipal" aria-label="Navegación principal">
+            <ul class="nav-lista">
+                <li>
+                    <a th:href="@{/}" th:classappend="${activa == 'inicio'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'inicio' ? 'page' : null}">Inicio</a>
+                </li>
+                <li>
+                    <a th:href="@{/cursos}" th:classappend="${activa == 'cursos'} ? 'activo'"
+                       th:attr="aria-current=${activa == 'cursos' ? 'page' : null}">Cursos</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="acciones-cabecera">
+            <a class="boton boton--primario boton--pequeno" th:href="@{/cursos}">Empezar gratis</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Pie de página ===== -->
+<footer th:fragment="pie" class="pie-sitio">
+    <div class="contenedor pie-interior">
+        <div class="pie-marca">
+            <p class="marca marca--pie">
+                <span class="marca-icono" aria-hidden="true">&lt;/&gt;</span>
+                <span class="marca-texto">Aula<span>Pragma</span></span>
+            </p>
+            <p class="pie-descripcion">
+                Academia web de cursos de programación creada como proyecto formativo de la unidad didáctica
+                Testing y Automatización de Pruebas Funcionales.
+            </p>
+        </div>
+
+        <nav class="pie-columna" aria-label="Enlaces de exploración">
+            <h2 class="pie-titulo">Explora</h2>
+            <ul>
+                <li><a th:href="@{/}">Inicio</a></li>
+                <li><a th:href="@{/cursos}">Cursos</a></li>
+            </ul>
+        </nav>
+
+        <nav class="pie-columna" aria-label="Enlaces del proyecto">
+            <h2 class="pie-titulo">Proyecto</h2>
+            <ul>
+                <li><a th:href="@{/cursos}">Catálogo de cursos</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="contenedor pie-inferior">
+        <p>© 2026 AulaPragma · Proyecto formativo IESTP Manuel Núñez Butrón</p>
+    </div>
+</footer>
+
+<!-- ===== Tarjeta de curso reutilizable ===== -->
+<article th:fragment="tarjetaCurso(curso)" class="tarjeta-curso"
+         th:attr="aria-labelledby='titulo-curso-' + ${curso.id}">
+    <div class="tarjeta-cabecera">
+        <span class="nivel" th:classappend="'nivel--' + ${#strings.toLowerCase(curso.nivel)}"
+              th:text="${curso.nivel}">Nivel</span>
+    </div>
+    <h3 class="tarjeta-titulo" th:id="'titulo-curso-' + ${curso.id}" th:text="${curso.titulo}">Título del curso</h3>
+    <p class="tarjeta-resumen" th:text="${curso.resumen}">Resumen del curso.</p>
+    <dl class="tarjeta-datos">
+        <div>
+            <dt>Duración</dt>
+            <dd th:text="${curso.duracionHoras + ' horas'}">20 horas</dd>
+        </div>
+        <div>
+            <dt>Instructor</dt>
+            <dd th:text="${curso.instructor}">Instructor</dd>
+        </div>
+    </dl>
+</article>
+
+<!-- ===== Scripts comunes ===== -->
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/app.js(v=${cssVersion != null ? cssVersion : '01'})}" defer></script>
+</th:block>
+
+</body>
+</html>

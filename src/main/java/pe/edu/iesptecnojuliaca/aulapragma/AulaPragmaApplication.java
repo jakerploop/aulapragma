@@ -1,13 +1,13 @@
-package pe.edu.iesptecnojuliaca.biblio;
+package pe.edu.iesptecnojuliaca.aulapragma;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class BiblioApplication {
+public class AulaPragmaApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(BiblioApplication.class, args);
+		SpringApplication.run(AulaPragmaApplication.class, args);
 	}
 
 }

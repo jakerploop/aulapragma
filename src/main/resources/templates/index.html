@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('AulaPragma | Academia de programación', 'AulaPragma es una academia web de cursos de programación con proyectos prácticos, ruta de aprendizaje y pruebas automatizadas.')}"></head>
+<body class="pagina pagina--inicio">
+
+<a class="saltar-contenido" th:href="@{/#contenido}">Saltar al contenido principal</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('inicio')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+    <!-- ===== Portada ===== -->
+    <section class="hero" aria-labelledby="tituloPortada">
+        <div class="contenedor hero-interior">
+            <div class="hero-texto">
+                <p class="etiqueta">Proyecto formativo · 2026-II</p>
+                <h1 id="tituloPortada">Aprende programación y testing construyendo proyectos reales</h1>
+                <p class="hero-descripcion">
+                    AulaPragma reúne cursos prácticos de Java, Spring Boot, automatización de pruebas y calidad de software.
+                    Empieza gratis y avanza a tu ritmo con una ruta clara.
+                </p>
+                <div class="hero-acciones">
+                    <a class="boton boton--primario boton--grande" th:href="@{/cursos}">Explorar cursos</a>
+                    <a class="boton boton--secundario boton--grande" th:href="@{/#cursosDestacados}">Ver cursos destacados</a>
+                </div>
+                <dl class="hero-datos">
+                    <div>
+                        <dt>Cursos disponibles</dt>
+                        <dd th:text="${totalCursos}">3</dd>
+                    </div>
+                    <div>
+                        <dt>Aprendizaje</dt>
+                        <dd>100 % práctico</dd>
+                    </div>
+                    <div>
+                        <dt>Tecnología</dt>
+                        <dd>Java 21 + Spring Boot</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="hero-codigo" aria-hidden="true">
+                <div class="hero-codigo-barra">
+                    <span></span><span></span><span></span>
+                    <em>CursoService.java</em>
+                </div>
+<pre><code>@Service
+public class CursoService {
+
+    public List&lt;Curso&gt; listarCursos() {
+        return cursoRepository.listar();
+    }
+
+    public List&lt;Curso&gt; listarDestacados() {
+        return catalogo.stream()
+                .filter(Curso::esDestacado)
+                .limit(3)
+                .toList();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Cursos destacados ===== -->
+    <section class="seccion" id="cursosDestacados" aria-labelledby="tituloDestacados">
+        <div class="contenedor">
+            <div class="seccion-cabecera">
+                <div>
+                    <p class="sobrelinea">Catálogo inicial</p>
+                    <h2 id="tituloDestacados">Cursos para empezar</h2>
+                </div>
+                <a class="enlace-flecha" th:href="@{/cursos}">Ver todo el catálogo <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="rejilla-cursos">
+                <th:block th:each="curso : ${cursosDestacados}">
+                    <article th:replace="~{fragmentos/layout :: tarjetaCurso(${curso})}"></article>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+
+</body>
+</html>
